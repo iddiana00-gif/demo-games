@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бьюти-игры, демо</title>
+<meta name="claude:search" content="Две короткие игры для бьюти-бренда: квиз «Какой вечерний ритуал ваш?» из пяти вопросов и игра на память «Найди пару» с косметическими предметами. В конце каждой игры выдаётся промокод. Светлый розово-сиреневый дизайн для телефона, вымышленный бренд. Другие названия: промо-игра, квиз для косметики, мини-игра для акции.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: one phone-width column, two games behind a segmented switch. The single bold moment is the big result word of the quiz. */
+  --bg:#F6EEF3; --card:#FFFFFF; --ink:#2B1733; --muted:#6E5A78; --accent:#D1397A; --soft:#F3C6DA; --line:#E8D8E2; --lilac:#D9D0F5;
+  --font-display:'Unbounded',system-ui,sans-serif; --font-body:'Onest',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3,p{margin:0;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+
+<style>
+.app{max-width:440px;margin:0 auto;padding:20px 16px 32px;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;flex-direction:column;gap:14px}
+.brand{font-family:var(--font-display);font-weight:600;font-size:13px;letter-spacing:.28em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.brand small{font-family:var(--font-body);font-weight:500;letter-spacing:0;text-transform:none;font-size:12px;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.tab{border:0;background:none;border-radius:999px;padding:10px 12px;font-weight:600;font-size:15px;color:var(--muted);transition:background .2s,color .2s}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff}
+.panel[hidden]{display:none}
+.card-box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;padding:14px 24px;font-size:16px;min-height:48px}
+.btn:hover{filter:brightness(.94)}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.foot{font-size:12.5px;color:var(--muted);text-align:center;padding:4px 8px}
+</style>
+<header class="top">
+  <div class="brand"><span>Ваш бренд</span><small>демо-игры</small></div>
+  <div class="tabs" role="tablist" aria-label="Выбор игры">
+    <button class="tab" role="tab" id="tab-quiz" aria-selected="true" aria-controls="quiz">Квиз</button>
+    <button class="tab" role="tab" id="tab-memory" aria-selected="false" aria-controls="memory">Найди пару</button>
+  </div>
+</header>
+
+<section class="panel" id="quiz" role="tabpanel" aria-labelledby="tab-quiz">
+<style>
+.q-start{display:flex;flex-direction:column;gap:14px;background:radial-gradient(circle at 92% 8%,var(--soft),transparent 55%),radial-gradient(circle at 5% 100%,var(--lilac),transparent 55%),#fff}
+.kicker{font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.q-title{font-family:var(--font-display);font-weight:600;font-size:26px;line-height:1.15;letter-spacing:-.01em}
+.q-lead{color:var(--muted)}
+.q-start .btn{align-self:flex-start;margin-top:6px}
+.progress{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .35s}
+.q-meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:12px 0 18px}
+.q-text{font-family:var(--font-display);font-weight:500;font-size:19px;line-height:1.3;margin-bottom:16px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;font-size:16px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--accent)}
+.opt.picked{border-color:var(--accent);background:#FDEFF6}
+.res{display:flex;flex-direction:column;gap:18px}
+.res-hero{position:relative;overflow:hidden;border-radius:22px;padding:26px 20px 24px;background:radial-gradient(circle at 85% 0%,var(--soft),transparent 60%),radial-gradient(circle at 0% 100%,var(--lilac),transparent 55%),#fff;border:1px solid var(--line)}
+.res-word{font-family:var(--font-display);font-weight:600;font-size:clamp(40px,13vw,54px);line-height:1;letter-spacing:-.025em;color:var(--accent);margin:8px 0 12px}
+.res-desc{max-width:34ch}
+.list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.list li{display:flex;gap:10px;align-items:baseline}
+.list li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent);transform:translateY(-1px)}
+.h-sm{font-weight:600;font-size:15px;margin-bottom:10px}
+.promo{border:1.5px dashed var(--accent);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;background:#FFF9FC}
+.promo-code{font-family:var(--font-display);font-weight:600;font-size:22px;letter-spacing:.08em}
+.promo-note{font-size:13px;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+<div class="card-box q-start" id="q-start">
+  <span class="kicker">Квиз · 5 вопросов</span>
+  <h1 class="q-title">Какой вечерний ритуал ваш?</h1>
+  <p class="q-lead">Ответьте на пять быстрых вопросов и узнайте, какой уход подходит вашему вечеру. Подарок в конце.</p>
+  <button class="btn" id="q-go">Начать</button>
+</div>
+<div class="card-box" id="q-play" hidden>
+  <div class="progress" aria-hidden="true"><i id="q-bar"></i></div>
+  <div class="q-meta"><span id="q-count">Вопрос 1 из 5</span><span>Выберите один ответ</span></div>
+  <h2 class="q-text" id="q-text"></h2>
+  <div class="opts" id="q-opts"></div>
+</div>
+<div class="card-box res" id="q-res" hidden aria-live="polite">
+  <div class="res-hero">
+    <span class="kicker">Ваш ритуал</span>
+    <div class="res-word" id="r-word"></div>
+    <p class="res-desc" id="r-desc"></p>
+  </div>
+  <div>
+    <h3 class="h-sm">Что вам подойдёт</h3>
+    <ul class="list" id="r-list"></ul>
+  </div>
+  <div class="promo">
+    <span class="kicker">Ваш подарок</span>
+    <div class="promo-code" id="r-code"></div>
+    <p class="promo-note">Скидка 10% на первый заказ. Пример: условия акции задаёт бренд.</p>
+    <div class="row"><button class="btn" id="r-copy">Скопировать код</button></div>
+  </div>
+  <button class="btn ghost" id="q-again">Пройти ещё раз</button>
+</div>
+</section>
+
+<section class="panel" id="memory" role="tabpanel" aria-labelledby="tab-memory" hidden>
+<style>
+.m-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px}
+.m-title{font-family:var(--font-display);font-weight:600;font-size:22px;line-height:1.15}
+.m-stats{display:flex;gap:14px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.m-stats b{color:var(--ink);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mcard{position:relative;aspect-ratio:1/1.12;padding:0;border:0;background:none;perspective:700px;min-width:0}
+.mcard .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .4s}
+.mcard.open .in,.mcard.done .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center}
+.face.front{background:radial-gradient(circle at 30% 25%,#fff3,transparent 45%),var(--accent);border:1px solid #0001}
+.face.front::after{content:"";width:34%;aspect-ratio:1;border-radius:50%;border:2px solid #fff8}
+.face.back{transform:rotateY(180deg);background:#fff;border:1.5px solid var(--line)}
+.mcard.done .face.back{background:#FFF3F9;border-color:var(--accent)}
+.face svg{width:70%;height:70%}
+.m-win{margin-top:18px;border-radius:20px;border:1.5px dashed var(--accent);background:#FFF9FC;padding:18px;display:flex;flex-direction:column;gap:10px}
+.m-win .promo-code{font-size:20px}
+</style>
+<div class="card-box">
+  <div class="m-head">
+    <h2 class="m-title">Найди пару</h2>
+    <div class="m-stats" aria-live="off"><span>Ходы <b id="m-moves">0</b></span><span>Время <b id="m-time">0:00</b></span></div>
+  </div>
+  <div class="grid" id="m-grid"></div>
+  <div class="m-win" id="m-win" hidden aria-live="polite">
+    <span class="kicker">Все пары найдены</span>
+    <p id="m-result"></p>
+    <div class="promo-code" id="m-code"></div>
+    <p class="promo-note">Подарок: бесплатная доставка. Пример: приз задаёт бренд.</p>
+    <div class="row"><button class="btn" id="m-copy">Скопировать код</button><button class="btn ghost" id="m-again">Сыграть ещё</button></div>
+  </div>
+  <div class="row" style="margin-top:16px" id="m-restart-row"><button class="btn ghost" id="m-restart">Перемешать заново</button></div>
+</div>
+</section>
+
+<p class="foot">Демо-версия: тексты, цвета, призы и логотип заменяются под ваш бренд.</p>
+</main>
+
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+
+  /* ---- tabs ---- */
+  const tabs=[['quiz','tab-quiz'],['memory','tab-memory']];
+  tabs.forEach(([p,t])=>{
+    $('#'+t).addEventListener('click',()=>{
+      tabs.forEach(([p2,t2])=>{
+        const on=p2===p;
+        $('#'+t2).setAttribute('aria-selected',on);
+        $('#'+p2).hidden=!on;
+      });
+    });
+  });
+
+  /* ---- copy helper ---- */
+  function copyCode(btn,code){
+    const old=btn.textContent;
+    const done=ok=>{btn.textContent=ok?'Скопировано':'Выделите код и скопируйте';setTimeout(()=>btn.textContent=old,2000)};
+    try{navigator.clipboard.writeText(code).then(()=>done(true),()=>done(false))}catch(e){done(false)}
+  }
+
+  /* ---- quiz ---- */
+  const Q=[
+    {q:'Как выглядит ваше идеальное утро?',o:[['Пять минут на сборы, и вперёд','light'],['Кофе, тишина и никуда не спешить','comfort'],['Музыка, зеркало и полный ритуал','glow'],['Вода, зарядка и ясная голова','balance']]},
+    {q:'Какая текстура крема вам нравится?',o:[['Лёгкий прохладный гель','light'],['Плотный бальзам, который обнимает','comfort'],['Шелковистая, с мягким сиянием','glow'],['Любая, лишь бы просто работала','balance']]},
+    {q:'Какой аромат выберете?',o:[['Свежий цитрус','light'],['Ваниль и тёплые специи','comfort'],['Цветочный букет','glow'],['Без запаха','balance']]},
+    {q:'Сколько шагов в уходе вам комфортно?',o:[['Один или два','light'],['Сколько захочется в этот вечер','comfort'],['Четыре-пять, это же удовольствие','glow'],['Три, понятные и привычные','balance']]},
+    {q:'Какой вечер ваш?',o:[['Кино и что-нибудь вкусное','light'],['Ванна, плед и книга','comfort'],['Выход в свет','glow'],['Прогулка и ранний сон','balance']]}
+  ];
+  const R={
+    glow:{w:'Сияние',d:'Для вас уход превращается в маленький праздник: приятные текстуры, несколько шагов и результат, который видно сразу.',l:['Сыворотка и крем с мягким блеском','Тонер-мист для свежести','Маска на вечер, когда хочется ритуала']},
+    comfort:{w:'Комфорт',d:'Вам важно чувствовать тепло и заботу: плотные кремы, мягкие ароматы и вечер без спешки.',l:['Питательный бальзам для лица','Крем для рук с тёплым ароматом','Масло для душа']},
+    balance:{w:'Баланс',d:'Вы цените простое и надёжное: три понятных шага, которые легко повторять каждый день.',l:['Мягкое очищение','Универсальный увлажняющий крем','Солнцезащитный крем на каждый день']},
+    light:{w:'Лёгкость',d:'Времени мало, а хочется, чтобы всё получалось само: лёгкие текстуры и два шага вместо пяти.',l:['Гель-крем 2 в 1','Освежающий мист','Бальзам для губ в сумку']}
+  };
+  const ORDER=['glow','comfort','balance','light'];
+  let qi=0,score={};
+  const CODE_Q='RITUAL10';
+  function show(id){['q-start','q-play','q-res'].forEach(x=>$('#'+x).hidden=x!==id)}
+  function renderQ(){
+    const it=Q[qi];
+    $('#q-count').textContent='Вопрос '+(qi+1)+' из '+Q.length;
+    $('#q-bar').style.width=(qi/Q.length*100)+'%';
+    $('#q-text').textContent=it.q;
+    const box=$('#q-opts');box.innerHTML='';
+    it.o.forEach(([t,k])=>{
+      const b=document.createElement('button');b.className='opt';b.type='button';b.textContent=t;
+      b.addEventListener('click',()=>{
+        b.classList.add('picked');
+        box.querySelectorAll('button').forEach(x=>x.disabled=true);
+        score[k]=(score[k]||0)+1;
+        setTimeout(()=>{qi++;qi<Q.length?renderQ():finish()},320);
+      });
+      box.appendChild(b);
+    });
+  }
+  function finish(){
+    $('#q-bar').style.width='100%';
+    let best=ORDER[0];
+    ORDER.forEach(k=>{if((score[k]||0)>(score[best]||0))best=k});
+    const r=R[best];
+    $('#r-word').textContent=r.w;$('#r-desc').textContent=r.d;
+    $('#r-list').innerHTML=r.l.map(x=>'<li>'+x+'</li>').join('');
+    $('#r-code').textContent=CODE_Q;
+    show('q-res');
+  }
+  $('#q-go').addEventListener('click',()=>{qi=0;score={};show('q-play');renderQ()});
+  $('#q-again').addEventListener('click',()=>{show('q-start')});
+  $('#r-copy').addEventListener('click',e=>copyCode(e.currentTarget,CODE_Q));
+
+  /* ---- memory ---- */
+  const A='#D1397A',P='#4A2C5A',K='#F0A6C3',L='#B7A6E8';
+  const ITEMS=[
+    ['Помада','<rect x="16" y="28" width="16" height="14" rx="2.5" fill="'+P+'"/><path d="M19 28V15l10-5v18z" fill="'+A+'"/><rect x="18" y="26" width="12" height="3" fill="'+L+'"/>'],
+    ['Крем','<rect x="8" y="24" width="32" height="16" rx="5" fill="'+K+'"/><rect x="7" y="15" width="34" height="10" rx="4" fill="'+P+'"/>'],
+    ['Духи','<rect x="12" y="22" width="24" height="20" rx="6" fill="'+L+'"/><rect x="21" y="16" width="6" height="7" fill="'+P+'"/><rect x="18" y="8" width="12" height="9" rx="3" fill="'+A+'"/><rect x="16" y="27" width="3" height="10" rx="1.5" fill="#fff" opacity=".55"/>'],
+    ['Кисть','<g transform="rotate(38 24 26)"><rect x="22" y="22" width="4" height="21" rx="2" fill="'+P+'"/><rect x="21" y="19" width="6" height="6" fill="'+L+'"/><ellipse cx="24" cy="13" rx="7.5" ry="10" fill="'+K+'"/></g>'],
+    ['Лак','<rect x="14" y="24" width="20" height="18" rx="5" fill="'+A+'"/><rect x="21" y="19" width="6" height="6" fill="'+P+'"/><rect x="19" y="5" width="10" height="15" rx="3" fill="'+P+'"/>'],
+    ['Зеркальце','<circle cx="24" cy="19" r="13" fill="'+L+'"/><circle cx="24" cy="19" r="9" fill="#F6EEF3"/><rect x="21" y="31" width="6" height="13" rx="3" fill="'+P+'"/>']
+  ];
+  const CODE_M='PAIR10';
+  let deck,open,locked,moves,found,t0,timer;
+  const grid=$('#m-grid');
+  const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+  function stopTimer(){if(timer){clearInterval(timer);timer=null}}
+  function newGame(){
+    stopTimer();
+    deck=shuffle(ITEMS.concat(ITEMS).map((it,i)=>({id:ITEMS.indexOf(it),name:it[0],svg:it[1]})));
+    open=[];locked=false;moves=0;found=0;t0=0;
+    $('#m-moves').textContent='0';$('#m-time').textContent='0:00';
+    $('#m-win').hidden=true;$('#m-restart-row').hidden=false;
+    grid.innerHTML='';
+    deck.forEach((c,i)=>{
+      const b=document.createElement('button');b.type='button';b.className='mcard';b.setAttribute('aria-label','Закрытая карта '+(i+1));
+      b.innerHTML='<span class="in"><span class="face front"></span><span class="face back"><svg viewBox="0 0 48 48" aria-hidden="true">'+c.svg+'</svg></span></span>';
+      b.addEventListener('click',()=>flip(i,b));
+      grid.appendChild(b);c.el=b;
+    });
+  }
+  function flip(i,b){
+    if(locked||b.classList.contains('open')||b.classList.contains('done'))return;
+    if(!t0){t0=Date.now();timer=setInterval(()=>{$('#m-time').textContent=fmt(Math.floor((Date.now()-t0)/1000))},500)}
+    b.classList.add('open');b.setAttribute('aria-label',deck[i].name);
+    open.push(i);
+    if(open.length<2)return;
+    moves++;$('#m-moves').textContent=moves;
+    const [a,c]=open;locked=true;
+    if(deck[a].id===deck[c].id){
+      [a,c].forEach(k=>{deck[k].el.classList.remove('open');deck[k].el.classList.add('done')});
+      open=[];locked=false;found++;
+      if(found===ITEMS.length)win();
+    }else{
+      setTimeout(()=>{
+        [a,c].forEach(k=>{deck[k].el.classList.remove('open');deck[k].el.setAttribute('aria-label','Закрытая карта '+(k+1))});
+        open=[];locked=false;
+      },750);
+    }
+  }
+  function win(){
+    stopTimer();
+    const s=Math.max(1,Math.floor((Date.now()-t0)/1000));
+    $('#m-time').textContent=fmt(s);
+    $('#m-result').textContent='Ходов: '+moves+', время: '+fmt(s)+'. Ваш подарок:';
+    $('#m-code').textContent=CODE_M;
+    $('#m-win').hidden=false;$('#m-restart-row').hidden=true;
+  }
+  $('#m-copy').addEventListener('click',e=>copyCode(e.currentTarget,CODE_M));
+  $('#m-again').addEventListener('click',newGame);
+  $('#m-restart').addEventListener('click',newGame);
+  newGame();
+})();
+</script>
+</body>
+</html>
