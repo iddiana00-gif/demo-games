@@ -57,7 +57,7 @@ nav a.l:hover{color:var(--text)}
 .hero .shot video{width:100%;height:100%;object-fit:cover}
 @media(max-width:860px){.hero{padding:48px 0}.hero .wrap{grid-template-columns:1fr}.hero .shot{max-height:420px;margin:0 auto}}
 
-section{padding:76px 0;border-top:1px solid var(--line)}
+section{scroll-margin-top:62px;padding:76px 0;border-top:1px solid var(--line)}
 .sec-head{margin-bottom:38px;max-width:680px}
 .sec-head p{color:var(--muted);margin-top:14px}
 
@@ -132,7 +132,7 @@ footer{padding:30px 0 46px;border-top:1px solid var(--line);color:var(--muted);f
     <li><a class="l" href="#games">Игры</a></li>
     <li><a class="l" href="#strategy">Стратегия</a></li>
   </ul>
-  <a class="btn primary js-order" style="padding:9px 20px;font-size:15px" href="https://ekzy.kz" target="_blank" rel="noopener">Заказать</a>
+  <a class="btn primary" style="padding:9px 20px;font-size:15px" href="#services">Заказать</a>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -141,7 +141,7 @@ footer{padding:30px 0 46px;border-top:1px solid var(--line);color:var(--muted);f
     <h1>Рилсы, игры и <em>стратегии</em> для Instagram вашего бренда</h1>
     <p class="lead">Монтирую рилсы с ИИ, пишу сценарии для коротких роликов, делаю промо-игры для акций и придумываю, как оформить и вести Instagram.</p>
     <div class="cta">
-      <a class="btn primary js-order" href="https://ekzy.kz" target="_blank" rel="noopener">Заказать на ekzy.kz</a>
+      <a class="btn primary" href="#services">Выбрать услугу</a>
       <a class="btn ghost" href="#reels">Смотреть работы</a>
     </div>
   </div>
@@ -234,8 +234,8 @@ footer{padding:30px 0 46px;border-top:1px solid var(--line);color:var(--muted);f
 
 <section class="contact"><div class="wrap">
   <h2>Обсудим вашу задачу?</h2>
-  <p>Оформите заказ в карточке услуги на ekzy.kz или напишите мне через платформу.</p>
-  <a class="btn primary js-order" href="https://ekzy.kz" target="_blank" rel="noopener">Заказать на ekzy.kz</a>
+  <p>Выберите нужную услугу и оформите заказ в её карточке на ekzy.kz.</p>
+  <a class="btn primary" href="#services">Выбрать услугу</a>
 </div></section>
 
 <footer><div class="wrap">© 2026 Диана (Lyranna на ekzy.kz) · AI-креатор. Образцы стратегии и игр — учебные проекты с вымышленными или не участвовавшими брендами.</div></footer>
@@ -243,9 +243,6 @@ footer{padding:30px 0 46px;border-top:1px solid var(--line);color:var(--muted);f
 <div id="lb"><img alt=""></div>
 
 <script>
-// Ссылка на профиль в ekzy.kz для общих кнопок «Заказать».
-var EKZY_PROFILE_URL = "https://ekzy.kz/index.php?dispatch=companies.view&company_id=237";
-if (EKZY_PROFILE_URL) document.querySelectorAll('.js-order').forEach(function(a){ a.href = EKZY_PROFILE_URL; });
 
 // лайтбокс
 var lb = document.getElementById('lb'), lbi = lb.querySelector('img');
